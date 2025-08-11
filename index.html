@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brick Breaker</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/styles.css" />
+    <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  </head>
+  <body>
+    <div class="container-grid">
+      <h1 class="title-game">Brick Breaker</h1>
+      <div class="scoreboard">
+        <span class="score">Score: 0</span>
+        <span class="lives">Lives: 3</span>
+      </div>
+      <div class="game-board">
+        <div class="start-text">Press Enter to Start</div>
+        <div class="message"></div>
+        <div class="paddle"></div>
+        <div class="ball"></div>
+      </div>
+      <div class="controls">
+        <button class="btn-boost">⚡</button>
+        <button class="btn-left">◀</button>
+        <button class="btn-right">▶</button>
+      </div>
+    </div>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="./scripts/main.js"></script>
+  </body>
+</html>

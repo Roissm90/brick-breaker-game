@@ -1,0 +1,202 @@
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  font-family: "Press Start 2P", monospace;
+}
+
+body {
+  width: 100vw;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+body .container-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Press Start 2P", cursive;
+  background: black;
+  color: white;
+  min-height: 100vh;
+  justify-content: flex-start;
+  gap: 30px;
+}
+body .container-grid .title-game {
+  font-size: 2rem;
+  margin: 20px auto 0;
+  color: #cacaca;
+}
+body .container-grid .scoreboard {
+  display: flex;
+  justify-content: space-between;
+  width: 600px;
+}
+body .container-grid .scoreboard .score,
+body .container-grid .scoreboard .lives {
+  font-size: 0.9rem;
+  color: #00d3ff;
+}
+body .container-grid .game-board {
+  position: relative;
+  width: 600px;
+  height: 600px;
+  background: rgba(255, 255, 255, 0.1960784314);
+  border: 2px solid #cacaca;
+  overflow: hidden;
+}
+body .container-grid .game-board .start-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1rem;
+  text-align: center;
+  color: #cacaca;
+  width: 100%;
+  padding: 0 12px;
+}
+body .container-grid .game-board .start-text .enter-key {
+  display: inline;
+}
+body .container-grid .game-board .message {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.2rem;
+  color: yellow;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 10px 20px;
+  border: 2px solid yellow;
+  border-radius: 8px;
+  display: none;
+  z-index: 10;
+}
+body .container-grid .game-board .paddle {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  width: 100px;
+  height: 15px;
+  background: #cacaca;
+  border-radius: 10px;
+}
+body .container-grid .game-board .paddle:before {
+  position: absolute;
+  top: -50%;
+  left: 0;
+  width: 20%;
+  height: 200%;
+  background-color: rgb(113, 0, 0);
+  content: "";
+  display: block;
+  border-radius: 50% 0 0 50%;
+}
+body .container-grid .game-board .paddle:after {
+  position: absolute;
+  top: -50%;
+  right: 0;
+  width: 20%;
+  height: 200%;
+  background-color: rgb(113, 0, 0);
+  content: "";
+  display: block;
+  border-radius: 0 50% 50% 0;
+}
+body .container-grid .game-board .ball {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: #00d3ff;
+  border-radius: 50%;
+}
+body .container-grid .game-board .brick {
+  position: absolute;
+  width: 60px;
+  height: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 5px;
+  box-shadow: inset -2px -2px 5px rgba(0, 0, 0, 0.3), inset 2px 2px 5px rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(0, 0, 0, 0.2);
+}
+body .container-grid .game-board .brick.first {
+  background: linear-gradient(135deg, #ff0000, #ff7f00);
+}
+body .container-grid .game-board .brick.second {
+  background: linear-gradient(135deg, #ff7f00, #ffff00);
+}
+body .container-grid .game-board .brick.third {
+  background: linear-gradient(135deg, #00ff00, #00ffff);
+}
+body .container-grid .game-board .brick.fourth {
+  background: linear-gradient(135deg, #0000ff, #8b00ff);
+}
+body .container-grid .game-board .brick.fiveth {
+  background: linear-gradient(135deg, #ff00ff, #ff0000);
+}
+body .container-grid .controls {
+  display: none;
+  width: 90%;
+  max-width: 600px;
+  justify-content: space-around;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 auto 20px;
+}
+body .container-grid .controls button {
+  width: 100%;
+  background: #cacaca;
+  border: none;
+  border-radius: 10px;
+  color: black;
+  font-size: 2rem;
+  padding: 1vw 0;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+body .container-grid .controls button.btn-left, body .container-grid .controls button.btn-right {
+  width: 50%;
+  flex: 0.5;
+}
+body .container-grid .controls button:active {
+  background: #00cc00;
+}
+
+@media (max-width: 991px) {
+  body .container-grid .title-game {
+    font-size: 1rem;
+  }
+  body .container-grid .scoreboard {
+    width: 90%;
+    max-width: 600px;
+  }
+  body .container-grid .scoreboard .score,
+  body .container-grid .scoreboard .lives {
+    font-size: 0.7rem;
+  }
+  body .container-grid .game-board {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    aspect-ratio: 1/1;
+    border-width: 2px 0 2px 0;
+  }
+  body .container-grid .game-board .start-text .enter-key {
+    display: none;
+  }
+  body .container-grid .game-board .paddle {
+    width: 15vw;
+    max-width: 100px;
+    height: 5px;
+    bottom: 10px;
+  }
+  body .container-grid .game-board .ball {
+    width: 8px;
+    height: 8px;
+  }
+  body .container-grid .controls {
+    display: flex;
+  }
+}
+
+/*# sourceMappingURL=styles.css.map */
